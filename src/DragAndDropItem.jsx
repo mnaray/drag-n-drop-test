@@ -1,6 +1,14 @@
 import React, { useState, useContext } from "react";
 import { DragContext } from "./DragAndDropContainer";
 
+/**
+ * This is the order the events get fired when moving items:
+ * 1. onDragStart (called on the dragged item)
+ * 2. onDragOver (looping call on the item below the dragged item)
+ * 3. onDrop (called on the receiving item/target container)
+ * 4. onDragEnd (called on the dragged item)
+ */
+
 // Item that can be dragged into a drag-and-drop container.
 export default function DragAndDropItem({ itemId, children, onDrop, ...rest }) {
   const [dragging, setDragging] = useState(false);
