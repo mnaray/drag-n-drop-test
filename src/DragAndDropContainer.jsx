@@ -12,8 +12,6 @@ export default function DragAndDropContainer({ children, onReception, ...rest })
     if (onReception) {
       onReception(e, draggedIdRef.current);
     }
-
-    draggedIdRef.current = null;
   };
 
   return (
