@@ -47,7 +47,7 @@ export default function ExampleApp() {
     <DragAndDropContainer onReception={handleContainerReception}>
       {items.map((item) => {
         return (
-          <DragAndDropItem key={item.id} onDrop={item.onDrop}>
+          <DragAndDropItem key={item.id} itemId={item.id} onDrop={item.onDrop}>
             {item.content}
           </DragAndDropItem>
         );

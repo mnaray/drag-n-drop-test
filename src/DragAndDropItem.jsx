@@ -1,7 +1,7 @@
 import React, { useState } from "react";
 
 // Item that can be dragged into a drag-and-drop container.
-export default function DragAndDropItem({ id, children, onDrop, ...rest }) {
+export default function DragAndDropItem({ itemId, children, onDrop, ...rest }) {
   const [dragging, setDragging] = useState(false);
 
   const handleDragStart = (e) => {
@@ -24,9 +24,9 @@ export default function DragAndDropItem({ id, children, onDrop, ...rest }) {
       draggable
       onDragStart={handleDragStart}
       onDragEnd={handleDragEnd}
-      onDragOver={handleDragOver}
+      onDragOver={e => e.preventDefault()}
       onDrop={handleDrop}
-      data-id={id}
+      data-id={itemId}
       {...rest}
     >
       {children}
