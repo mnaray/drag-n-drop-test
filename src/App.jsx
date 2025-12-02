@@ -10,28 +10,28 @@ export default function ExampleApp() {
       id: "a",
       content: "Apple",
       onDrop: (_e, draggedId) => {
-        console.log("Apple was dropped", draggedId);
+        console.log("Apple was dropped on:", draggedId);
       },
     },
     {
       id: "b",
       content: "Banana",
       onDrop: (_e, draggedId) => {
-        console.log("Banana was dropped", draggedId);
+        console.log("Banana was dropped on:", draggedId);
       },
     },
     {
       id: "c",
       content: "Cucumber",
       onDrop: (_e, draggedId) => {
-        console.log("Cucumber was dropped", draggedId);
+        console.log("Cucumber was dropped on:", draggedId);
       },
     },
     {
       id: "d",
       content: "Dragonfruit",
       onDrop: (_e, draggedId) => {
-        console.log("Dragonfruit was dropped:", draggedId);
+        console.log("Dragonfruit was dropped on:", draggedId);
       },
     },
   ]);
