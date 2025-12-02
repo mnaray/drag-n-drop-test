@@ -1,0 +1,26 @@
+/* styles.css */
+.dnd-container {
+  background: #fafafa;
+}
+
+.dnd-item {
+  user-select: none;
+  padding: 8px 10px;
+  margin: 6px 0;
+  border-radius: 6px;
+  border: 1px solid #e0e0e0;
+  box-shadow: 0 0 0 0 rgba(0,0,0,0);
+  transition: box-shadow 120ms ease, transform 120ms ease;
+  background: #fffaaa;
+}
+
+.dnd-item .card-content {
+  pointer-events: none; /* make inner content not interfere with dragging */
+  color: black;
+}
+
+.dnd-item.dragging {
+  opacity: 0.5;
+  transform: scale(0.98);
+  box-shadow: 0 6px 18px rgba(0,0,0,0.08);
+}
