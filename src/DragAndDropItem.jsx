@@ -1,21 +1,28 @@
-import React, { useState } from "react";
+import React, { useState, useContext } from "react";
+import { DragContext } from "./DragAndDropContainer";
 
 // Item that can be dragged into a drag-and-drop container.
 export default function DragAndDropItem({ itemId, children, onDrop, ...rest }) {
   const [dragging, setDragging] = useState(false);
+  const draggedIdRef = useContext(DragContext);
 
-  const handleDragStart = (e) => {
+  const handleDragStart = () => {
     setDragging(true);
-    e.dataTransfer.setData("text/plain", id);
+    draggedIdRef.current = itemId; // set self as the currently dragged item
   };
 
-  const handleDragEnd = () => setDragging(false);
-  const handleDragOver = (e) => e.preventDefault();
+  const handleDragEnd = () => {
+    setDragging(false);
+  };
 
   const handleDrop = (e) => {
     e.preventDefault();
-    const draggedId = e.dataTransfer.getData("text/plain");
-    if (onDrop) onDrop(e, draggedId);
+
+    if (onDrop && draggedIdRef) {
+      onDrop(e, draggedIdRef.current);
+    }
+
+    // setting the draggedIdRef to null after drop gets handled in the container
   };
 
   return (

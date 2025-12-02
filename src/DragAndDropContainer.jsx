@@ -1,21 +1,31 @@
-import React from "react";
+import React, { useRef } from "react";
 
 // Container that can receive and wrap drag-and-drop items.
+export const DragContext = React.createContext();
+
 export default function DragAndDropContainer({ children, onReception, ...rest }) {
-  const handleReception = (e) => { // handle event of an item being dropped into the container
+  const draggedIdRef = useRef(null);
+
+  const handleReception = (e) => {
     e.preventDefault();
-    const draggedId = e.dataTransfer.getData("text/plain");
-    if (onReception) onReception(e, draggedId);
+
+    if (onReception) {
+      onReception(e, draggedIdRef.current);
+    }
+
+    draggedIdRef.current = null;
   };
 
   return (
-    <div
-      className="dnd-container"
-      onDragOver={(e) => e.preventDefault()}
-      onDrop={handleReception}
-      {...rest}
-    >
-      {children}
-    </div>
+    <DragContext.Provider value={draggedIdRef}>
+      <div
+        className="dnd-container"
+        onDragOver={(e) => e.preventDefault()}
+        onDrop={handleReception}
+        {...rest}
+      >
+        {children}
+      </div>
+    </DragContext.Provider>
   );
 }
