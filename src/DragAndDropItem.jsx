@@ -10,7 +10,7 @@ import { DragContext } from "./DragAndDropContainer";
  */
 
 // Item that can be dragged into a drag-and-drop container.
-export default function DragAndDropItem({ itemId, children, onDrop, ...rest }) {
+export default function DragAndDropItem({ itemId, children, onReception, ...rest }) {
   const [dragging, setDragging] = useState(false);
   const { draggedIdRef, targetIndexRef } = useContext(DragContext);
 
@@ -26,8 +26,8 @@ export default function DragAndDropItem({ itemId, children, onDrop, ...rest }) {
   const handleDrop = (e) => {
     e.preventDefault();
 
-    if (onDrop && draggedIdRef) {
-      onDrop(e, draggedIdRef.current);
+    if (onReception && draggedIdRef) {
+      onReception(e, draggedIdRef.current);
     }
 
     // setting the draggedIdRef to null after drop gets handled in the container
