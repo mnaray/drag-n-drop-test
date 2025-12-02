@@ -36,12 +36,12 @@ export default function ExampleApp() {
     },
   ]);
 
-  const handleContainerDrop = (_e, draggedId) => {
-    console.log("The container has received a drop:", draggedId);
+  const handleContainerReception = (_e, draggedId) => {
+    console.log("The container has received the following dropped item:", draggedId);
   };
 
   return (
-    <DragAndDropContainer onDrop={handleContainerDrop}>
+    <DragAndDropContainer onReception={handleContainerReception}>
       {items.map((item) => {
         return (
           <DragAndDropItem key={item.id} onDrop={item.onDrop}>
