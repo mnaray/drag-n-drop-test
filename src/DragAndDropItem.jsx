@@ -6,7 +6,7 @@ import React, { useState } from "react";
  * - children: renderable content
  * - onDrop: function(event, draggedId) called when something is dropped onto this item
  */
-export default function DragAndDropItem({ id, children, onDrop }) {
+export default function DragAndDropItem({ id, children, onDrop, ...rest }) {
   const [dragging, setDragging] = useState(false);
 
   const handleDragStart = (e) => {
@@ -15,16 +15,13 @@ export default function DragAndDropItem({ id, children, onDrop }) {
   };
 
   const handleDragEnd = () => setDragging(false);
+  const handleDragOver = (e) => e.preventDefault();
 
   const handleDrop = (e) => {
     e.preventDefault();
     const draggedId = e.dataTransfer.getData("text/plain");
-    if (typeof onDrop === "function") {
-      onDrop(e, draggedId);
-    }
+    if (onDrop) onDrop(e, draggedId);
   };
-
-  const handleDragOver = (e) => e.preventDefault();
 
   return (
     <div
@@ -35,6 +32,7 @@ export default function DragAndDropItem({ id, children, onDrop }) {
       onDragOver={handleDragOver}
       onDrop={handleDrop}
       data-id={id}
+      {...rest}
     >
       {children}
     </div>

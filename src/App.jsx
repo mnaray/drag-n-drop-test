@@ -4,32 +4,49 @@ import DragAndDropItem from "./DragAndDropItem";
 
 export default function ExampleApp() {
   const [items, setItems] = useState([
-    { id: "a", label: "Apple" },
-    { id: "b", label: "Banana" },
-    { id: "c", label: "Cherry" },
+    {
+      id: "a",
+      content: "Apple",
+      onDrop: (_e, draggedId) => {
+        console.log("Apple was dropped", draggedId);
+      },
+    },
+    {
+      id: "b",
+      content: "Banana",
+      onDrop: (_e, draggedId) => {
+        console.log("Banana was dropped", draggedId);
+      },
+    },
+    {
+      id: "c",
+      content: "Cucumber",
+      onDrop: (_e, draggedId) => {
+        console.log("Cucumber was dropped", draggedId);
+      },
+    },
+    {
+      id: "d",
+      content: "Dragonfruit",
+      onDrop: (_e, draggedId) => {
+        console.log("Dragonfruit was dropped:", draggedId);
+      },
+    },
   ]);
 
-  const renderItem = (item) => (
-    <DragAndDropItem id={item.id}>
-      {item.label}
-    </DragAndDropItem>
-  );
-
-  const handleContainerDrop = (e, draggedId) => {
+  const handleContainerDrop = (_e, draggedId) => {
     console.log("Dropped on container:", draggedId);
   };
 
-  const handleItemDrop = (e, draggedId) => {
-    console.log("Dropped on item:", draggedId);
-  };
-
   return (
-    <DragAndDropContainer
-      items={items}
-      renderItem={(item) =>
-        React.cloneElement(renderItem(item), { onDrop: handleItemDrop })
-      }
-      onDrop={handleContainerDrop}
-    />
+    <DragAndDropContainer onDrop={handleContainerDrop}>
+      {items.map((item) => {
+        return (
+          <DragAndDropItem key={item.id} onDrop={item.onDrop}>
+            {item.content}
+          </DragAndDropItem>
+        );
+      })}
+    </DragAndDropContainer>
   );
 }
