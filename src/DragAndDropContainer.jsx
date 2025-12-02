@@ -4,7 +4,8 @@ import React, { useRef } from "react";
 export const DragContext = React.createContext();
 
 export default function DragAndDropContainer({ children, onReception, ...rest }) {
-  const draggedIdRef = useRef(null);
+  const draggedIdRef = useRef(null); // currently dragged item's ID
+  const targetIndexRef = useRef(null); // currently targeted item's index
 
   const handleReception = (e) => {
     e.preventDefault();
@@ -15,7 +16,7 @@ export default function DragAndDropContainer({ children, onReception, ...rest })
   };
 
   return (
-    <DragContext.Provider value={draggedIdRef}>
+    <DragContext.Provider value={{ draggedIdRef, targetIndexRef }}>
       <div
         className="dnd-container"
         onDragOver={(e) => e.preventDefault()}
