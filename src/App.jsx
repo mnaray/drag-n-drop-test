@@ -9,38 +9,38 @@ export default function ExampleApp() {
     {
       id: "a",
       content: "Apple",
-      onDrop: (_e, draggedId) => {
-        console.log("Apple was dropped on:", draggedId);
+      onReception: (_e, receivedItemId) => {
+        console.log("Apple received item:", receivedItemId);
       },
     },
     {
       id: "b",
       content: "Banana",
-      onDrop: (_e, draggedId) => {
-        console.log("Banana was dropped on:", draggedId);
+      onReception: (_e, receivedItemId) => {
+        console.log("Banana received item:", receivedItemId);
       },
     },
     {
       id: "c",
       content: "Cucumber",
-      onDrop: (_e, draggedId) => {
-        console.log("Cucumber was dropped on:", draggedId);
+      onReception: (_e, receivedItemId) => {
+        console.log("Cucumber received item:", receivedItemId);
       },
     },
     {
       id: "d",
       content: "Dragonfruit",
-      onDrop: (_e, draggedId) => {
-        console.log("Dragonfruit was dropped on:", draggedId);
+      onReception: (_e, receivedItemId) => {
+        console.log("Dragonfruit received item:", receivedItemId);
       },
     },
   ]);
 
-  const handleContainerReception = (_e, draggedId) => {
-    console.log(
-      "The container has received the following dropped item:",
-      draggedId
-    );
+  const handleContainerReception = (_e, receivedItemId) => {
+    // console.log(
+    //   "The container has received the following dropped item:",
+    //   receivedItemId
+    // );
   };
 
   return (
