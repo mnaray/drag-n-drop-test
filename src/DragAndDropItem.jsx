@@ -28,6 +28,8 @@ export default function DragAndDropItem({ itemId, children, onReception, ...rest
 
   const handleDragOver = (e) => {
     e.preventDefault();
+
+    // TODO: update the targetIndexRef based on the item being hovered over
   }
 
 
