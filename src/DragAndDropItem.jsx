@@ -46,7 +46,7 @@ export default function DragAndDropItem({ itemId, children, onReception, ...rest
       onDragStart={handleDragStart}
       onDragEnd={handleDragEnd}
       onDragOver={handleDragOver}
-      onDrop={handleDrop}
+      onDrop={handleReception}
       data-id={itemId}
       {...rest}
     >
