@@ -13,8 +13,10 @@
   border-radius: 6px;
   background: #dfbc90;
   cursor: grab;
+  color: black;
 }
 
+/* check if it is still in use */
 .dnd-item.dragging {
   opacity: 0.5;
 }

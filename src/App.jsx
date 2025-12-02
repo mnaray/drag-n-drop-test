@@ -1,6 +1,8 @@
 import React, { useState } from "react";
 import DragAndDropContainer from "./DragAndDropContainer";
 import DragAndDropItem from "./DragAndDropItem";
+import "./style.css"
+import "./App.css"
 
 export default function ExampleApp() {
   const [items, setItems] = useState([
@@ -35,7 +37,7 @@ export default function ExampleApp() {
   ]);
 
   const handleContainerDrop = (_e, draggedId) => {
-    console.log("Dropped on container:", draggedId);
+    console.log("The container has received a drop:", draggedId);
   };
 
   return (

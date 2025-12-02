@@ -1,10 +1,6 @@
 import React from "react";
 
-/**
- * Props:
- * - children: draggable items
- * - onDrop: function(event, draggedId) called when something is dropped on the container itself
- */
+// Container that can receive and wrap drag-and-drop items.
 export default function DragAndDropContainer({ children, onDrop, ...rest }) {
   const handleDragOver = (e) => e.preventDefault();
 

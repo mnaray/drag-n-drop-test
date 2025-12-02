@@ -1,11 +1,6 @@
 import React, { useState } from "react";
 
-/**
- * Props:
- * - id: unique identifier
- * - children: renderable content
- * - onDrop: function(event, draggedId) called when something is dropped onto this item
- */
+// Item that can be dragged into a drag-and-drop container.
 export default function DragAndDropItem({ id, children, onDrop, ...rest }) {
   const [dragging, setDragging] = useState(false);
 
@@ -25,7 +20,7 @@ export default function DragAndDropItem({ id, children, onDrop, ...rest }) {
 
   return (
     <div
-      className={`dnd-item ${dragging ? "dragging" : ""}`}
+      className="dnd-item"
       draggable
       onDragStart={handleDragStart}
       onDragEnd={handleDragEnd}
