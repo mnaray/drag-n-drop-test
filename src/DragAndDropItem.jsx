@@ -26,7 +26,12 @@ export default function DragAndDropItem({ itemId, children, onReception, ...rest
     draggedIdRef.current = null;
   };
 
-  const handleDrop = (e) => {
+  const handleDragOver = (e) => {
+    e.preventDefault();
+  }
+
+
+  const handleReception= (e) => {
     e.preventDefault();
 
     if (onReception && draggedIdRef) {
@@ -40,7 +45,7 @@ export default function DragAndDropItem({ itemId, children, onReception, ...rest
       draggable
       onDragStart={handleDragStart}
       onDragEnd={handleDragEnd}
-      onDragOver={e => e.preventDefault()}
+      onDragOver={handleDragOver}
       onDrop={handleDrop}
       data-id={itemId}
       {...rest}
