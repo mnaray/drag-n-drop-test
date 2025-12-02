@@ -19,8 +19,11 @@ export default function DragAndDropItem({ itemId, children, onReception, ...rest
     draggedIdRef.current = itemId; // set self as the currently dragged item
   };
 
-  const handleDragEnd = () => {
+  const handleDragEnd = (e) => {
+    e.preventDefault();
+
     setDragging(false);
+    draggedIdRef.current = null;
   };
 
   const handleDrop = (e) => {
@@ -29,8 +32,6 @@ export default function DragAndDropItem({ itemId, children, onReception, ...rest
     if (onReception && draggedIdRef) {
       onReception(e, draggedIdRef.current);
     }
-
-    // setting the draggedIdRef to null after drop gets handled in the container
   };
 
   return (
